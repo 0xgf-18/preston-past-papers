@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://avatars.githubusercontent.com; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Preston University Past Papers – Free Download | BBA · BBA (IT) · BSCS · All Subjects</title>
 
   <meta name="description" content="Free Preston University past papers for BBA, BBA (IT), BBA (E), BBA (IT) Evening, BSCS and BSCS (E) — every subject, every year. Pick your program, browse the Drive folder, view or download PDFs instantly. No signup.">
@@ -11,11 +13,6 @@
   <meta name="theme-color" content="#070b16">
   <meta name="author" content="Preston University Past Papers">
 
-  <!-- ================================================================
-       BEFORE uploading to GitHub: search this file for 0xgf-18
-       (it appears 3 times - the 2 lines below, plus inside the schema)
-       and replace it with your real GitHub username.
-       ================================================================ -->
   <link rel="canonical" href="https://0xgf-18.github.io/preston-past-papers/">
 
   <!-- Shows a nice preview card when the link is shared on WhatsApp / Facebook -->
@@ -25,16 +22,11 @@
   <meta property="og:description" content="BBA / BBA (IT) / BSCS past papers for every subject & year. Pick your program and browse the papers on Google Drive. 100% free.">
   <meta property="og:url" content="https://0xgf-18.github.io/preston-past-papers/">
 
-  <!-- STEP (Google Search Console): after registering the site on
-       https://search.google.com/search-console they give you a meta tag.
-       Paste it exactly on the next line and commit the change. -->
-  <!-- <meta name="google-site-verification" content="PASTE-THE-TAG-FROM-GOOGLE-HERE"> -->
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 
   <script type="application/ld+json">
   {
@@ -108,7 +100,7 @@
             <span class="stat">🗓 on GitHub since 2026</span>
           </div>
         </div>
-        <a class="dev-btn" href="https://github.com/0xgf-18" target="_blank" rel="noopener">GitHub profile ↗</a>
+        <a class="dev-btn" href="https://github.com/0xgf-18" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
       </div>
     </div>
   </section>
@@ -125,6 +117,6 @@
   </footer>
 
   <script src="papers.js?v=2"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=1"></script>
 </body>
 </html>
