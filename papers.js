@@ -48,6 +48,7 @@ window.FOLDERS = [
    Notes:
    • Keep folder names EXACTLY as on your Drive — they are what
      students see.
-   • If "Link not added yet" shows on the website, that folder's
-     url below is still the placeholder.
+   • If "Link not added yet" shows on the website, that entry failed
+     strict validation: HTTPS only, host drive.google.com, and the
+     /drive/folders/<folder-id> format are required (security-utils.js).
    ------------------------------------------------------------ */
