@@ -1,0 +1,18 @@
+# Preston University Past Papers
+
+> A free, unofficial, student-made archive of Preston University past papers. Pick a program to open its Google Drive folder; papers are viewable and downloadable without signup. Not affiliated with or endorsed by Preston University.
+
+## Program folders
+
+- BBA (IT) Eve: https://drive.google.com/drive/folders/1B3YYbk_-oHSKpo4ld_yKcZ8wSk4ZvgLt
+- BBA (IT): https://drive.google.com/drive/folders/1m7uXBxGdq3jZyFt_dZhhCY3vqDuGIOBg
+- BBA (E): https://drive.google.com/drive/folders/1CxDhR98LooMeu4yTZbignFlm6mQrqxqv
+- BBA: https://drive.google.com/drive/folders/1Ru-PtX-nmT-6DYw41C6uPQKJa3ROR9_F
+- BSCS: https://drive.google.com/drive/folders/1LgWKpXQMlCbDu6ndJR8MLtjjykb-x8-O
+- BSCS (E): https://drive.google.com/drive/folders/1U6ycI3yzrd71smep1PSHZu7i7syn_OjI
+
+## Notes
+
+- All six folders are public and open in Google Drive.
+- Papers are grouped by subject inside each program folder.
+- The site is updated by the owner; no login or account is required to view papers.
