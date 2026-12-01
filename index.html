@@ -12,29 +12,61 @@
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#070b16">
   <meta name="author" content="Preston University Past Papers">
-
   <link rel="canonical" href="https://0xgf-18.github.io/preston-past-papers/">
 
-  <!-- Shows a nice preview card when the link is shared on WhatsApp / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Preston University Past Papers">
   <meta property="og:title" content="Preston University Past Papers – Free PDF Download">
   <meta property="og:description" content="BBA / BBA (IT) / BSCS past papers for every subject & year. Pick your program and browse the papers on Google Drive. 100% free.">
   <meta property="og:url" content="https://0xgf-18.github.io/preston-past-papers/">
+  <meta property="og:image" content="https://0xgf-18.github.io/preston-past-papers/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Preston University Past Papers — free BBA and BSCS papers">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Preston University Past Papers — free PDFs">
+  <meta name="twitter:description" content="Pick your program and open its Google Drive folder. Every subject, every year. No signup, no cost.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Preston University Past Papers",
-    "url": "https://0xgf-18.github.io/preston-past-papers/",
-    "description": "Free archive of Preston University past papers for BBA, BBA (IT), BBA (E), BBA (IT) Evening, BSCS and BSCS (E) — every subject and year, hosted on Google Drive."
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://0xgf-18.github.io/preston-past-papers/#website",
+        "name": "Preston University Past Papers",
+        "url": "https://0xgf-18.github.io/preston-past-papers/",
+        "description": "Free archive of Preston University past papers for BBA, BBA (IT), BBA (E), BBA (IT) Evening, BSCS and BSCS (E), hosted on Google Drive.",
+        "publisher": { "@id": "https://0xgf-18.github.io/preston-past-papers/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://0xgf-18.github.io/preston-past-papers/#person",
+        "name": "Fahad",
+        "alternateName": "0xgf-18",
+        "sameAs": ["https://github.com/0xgf-18"]
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://0xgf-18.github.io/preston-past-papers/#programs",
+        "name": "Preston University programs with past papers",
+        "numberOfItems": 6,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "BBA (IT) Eve", "url": "https://drive.google.com/drive/folders/1B3YYbk_-oHSKpo4ld_yKcZ8wSk4ZvgLt" },
+          { "@type": "ListItem", "position": 2, "name": "BBA (IT)", "url": "https://drive.google.com/drive/folders/1m7uXBxGdq3jZyFt_dZhhCY3vqDuGIOBg" },
+          { "@type": "ListItem", "position": 3, "name": "BBA (E)", "url": "https://drive.google.com/drive/folders/1CxDhR98LooMeu4yTZbignFlm6mQrqxqv" },
+          { "@type": "ListItem", "position": 4, "name": "BBA", "url": "https://drive.google.com/drive/folders/1Ru-PtX-nmT-6DYw41C6uPQKJa3ROR9_F" },
+          { "@type": "ListItem", "position": 5, "name": "BSCS", "url": "https://drive.google.com/drive/folders/1LgWKpXQMlCbDu6ndJR8MLtjjykb-x8-O" },
+          { "@type": "ListItem", "position": 6, "name": "BSCS (E)", "url": "https://drive.google.com/drive/folders/1U6ycI3yzrd71smep1PSHZu7i7syn_OjI" }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -80,6 +112,14 @@
       <h2>Pick your program 👇</h2>
       <p>The folder opens on Google Drive in a new tab — all subjects and papers are inside.</p>
     </div>
+    <ul class="folder-fallback" aria-label="All programs with past papers">
+      <li><a href="https://drive.google.com/drive/folders/1B3YYbk_-oHSKpo4ld_yKcZ8wSk4ZvgLt">BBA (IT) Eve past papers</a></li>
+      <li><a href="https://drive.google.com/drive/folders/1m7uXBxGdq3jZyFt_dZhhCY3vqDuGIOBg">BBA (IT) past papers</a></li>
+      <li><a href="https://drive.google.com/drive/folders/1CxDhR98LooMeu4yTZbignFlm6mQrqxqv">BBA (E) past papers</a></li>
+      <li><a href="https://drive.google.com/drive/folders/1Ru-PtX-nmT-6DYw41C6uPQKJa3ROR9_F">BBA past papers</a></li>
+      <li><a href="https://drive.google.com/drive/folders/1LgWKpXQMlCbDu6ndJR8MLtjjykb-x8-O">BSCS past papers</a></li>
+      <li><a href="https://drive.google.com/drive/folders/1U6ycI3yzrd71smep1PSHZu7i7syn_OjI">BSCS (E) past papers</a></li>
+    </ul>
     <section id="grid" class="folder-grid" aria-label="Program folders"></section>
   </main>
 
