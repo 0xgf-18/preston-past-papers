@@ -7,8 +7,9 @@
   var PLACEHOLDER = "PASTE-DRIVE-FOLDER-LINK-HERE";
   var FOLDERS = (window.FOLDERS || []).slice();
 
-  // One accent colour per program tile
-  var ACC = ["#f6b40e", "#7dd3fc", "#ff8fb0", "#b49cff", "#8ea8ff", "#5fd39a"];
+  // Accent colours are defined in style.css as .folder.tint-1 ... .tint-6.
+  // CSS classes (not inline styles) keep the strict Content-Security-Policy effective.
+  var TINT_COUNT = 6;
 
   var grid = document.getElementById("grid");
   var nPrograms = document.getElementById("n-programs");
@@ -22,7 +23,7 @@
   var FOLDER_ICON =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    '<path d="M3 8c0-1.1.9-2 2-2h4.2c.6 0 1.1.2 1.5.6L12 8h7c1.1 0 2 .9 2 2v7c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2V8z"/>' +
+    '<path d="M3 8c0-1.1.9-2 2-2h4.2c.6 0 1.1.2 1.5.6L12 8h7c1.1 0 2 .9 2 2v7c1.1 0 2-.9 2-2H5c-1.1 0-2-.9-2-2V8z"/>' +
     "</svg>";
 
   var ARROW_ICON =
@@ -32,7 +33,7 @@
     "</svg>";
 
   function tile(f, i) {
-    var tint = ACC[i % ACC.length];
+    var tintClass = "tint-" + ((i % TINT_COUNT) + 1);
     var url = String(f.url || "").trim();
     var isReal = url && url.indexOf(PLACEHOLDER) === -1 && /^https?:\/\//.test(url);
 
@@ -44,15 +45,15 @@
       "</span>";
 
     if (isReal) {
-      return '<a class="folder" href="' + esc(url) + '" target="_blank" rel="noopener" ' +
-        'style="--tint:' + tint + '" ' +
+      return '<a class="folder ' + tintClass + '" href="' + esc(url) + '" target="_blank" ' +
+        'rel="noopener noreferrer" ' +
         'aria-label="Open the ' + esc(f.name) + ' past papers folder on Google Drive">' +
         head +
         '<span class="fcta">Open folder ' + ARROW_ICON + "</span>" +
         "</a>";
     }
     // Link not pasted yet on papers.js
-    return '<div class="folder is-empty" style="--tint:' + tint + '" title="Owner: paste the folder link in papers.js">' +
+    return '<div class="folder is-empty ' + tintClass + '" title="Owner: paste the folder link in papers.js">' +
       head +
       '<span class="fcta">Link not added yet</span>' +
       "</div>";
