@@ -1,69 +1,90 @@
 /* Preston University Past Papers — renders the 6 program folder tiles.
-   The folder links live in papers.js (window.FOLDERS). */
+   Folder links live in papers.js (window.FOLDERS) and are strictly validated
+   by window.PrestonSecurity before any link is generated. */
 
 (function () {
   "use strict";
 
-  var PLACEHOLDER = "PASTE-DRIVE-FOLDER-LINK-HERE";
+  var Security = window.PrestonSecurity;
   var FOLDERS = (window.FOLDERS || []).slice();
-
-  // Accent colours are defined in style.css as .folder.tint-1 ... .tint-6.
-  // CSS classes (not inline styles) keep the strict Content-Security-Policy effective.
   var TINT_COUNT = 6;
+  var SVG_NS = "http://www.w3.org/2000/svg";
+
+  var FOLDER_PATH =
+    "M3 8c0-1.1.9-2 2-2h4.2c.6 0 1.1.2 1.5.6L12 8h7c1.1 0 2 .9 2 2v7c1.1 0 2-.9 2-2H5c-1.1 0-2-.9-2-2V8z";
+  var ARROW_PATHS = ["M7 17L17 7", "M9 7h8v8"];
 
   var grid = document.getElementById("grid");
   var nPrograms = document.getElementById("n-programs");
 
-  function esc(s) {
-    return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  /* Icons are built as SVG DOM nodes from constants — no innerHTML anywhere. */
+  function icon(paths, strokeWidth) {
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", String(strokeWidth));
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    paths.forEach(function (d) {
+      var path = document.createElementNS(SVG_NS, "path");
+      path.setAttribute("d", d);
+      svg.appendChild(path);
+    });
+    return svg;
   }
 
-  var FOLDER_ICON =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
-    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    '<path d="M3 8c0-1.1.9-2 2-2h4.2c.6 0 1.1.2 1.5.6L12 8h7c1.1 0 2 .9 2 2v7c1.1 0 2-.9 2-2H5c-1.1 0-2-.9-2-2V8z"/>' +
-    "</svg>";
+  function span(className, text) {
+    var el = document.createElement("span");
+    el.className = className;
+    if (text != null) el.textContent = String(text);
+    return el;
+  }
 
-  var ARROW_ICON =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" ' +
-    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    '<path d="M7 17L17 7"/><path d="M9 7h8v8"/>' +
-    "</svg>";
+  function buildTile(folder, index) {
+    var tintClass = "tint-" + ((index % TINT_COUNT) + 1);
+    var name = folder && folder.name != null ? String(folder.name) : "";
+    var url = Security.trustedFolderUrl(folder && folder.url);
+    var isReal = !!url;
 
-  function tile(f, i) {
-    var tintClass = "tint-" + ((i % TINT_COUNT) + 1);
-    var url = String(f.url || "").trim();
-    var isReal = url && url.indexOf(PLACEHOLDER) === -1 && /^https?:\/\//.test(url);
-
-    var head =
-      '<span class="ficon">' + FOLDER_ICON + "</span>" +
-      '<span class="fbody">' +
-        '<span class="fname">' + esc(f.name) + "</span>" +
-        '<span class="fsub">All subjects &amp; past papers</span>' +
-      "</span>";
+    var el = document.createElement(isReal ? "a" : "div");
+    el.className = "folder " + tintClass + (isReal ? "" : " is-empty");
 
     if (isReal) {
-      return '<a class="folder ' + tintClass + '" href="' + esc(url) + '" target="_blank" ' +
-        'rel="noopener noreferrer" ' +
-        'aria-label="Open the ' + esc(f.name) + ' past papers folder on Google Drive">' +
-        head +
-        '<span class="fcta">Open folder ' + ARROW_ICON + "</span>" +
-        "</a>";
+      el.href = url;                       // canonical, validated URL only
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
+      el.setAttribute("aria-label", "Open the " + name + " past papers folder on Google Drive");
+    } else {
+      el.title = "Owner: paste a valid Google Drive folder link in papers.js";
     }
-    // Link not pasted yet on papers.js
-    return '<div class="folder is-empty ' + tintClass + '" title="Owner: paste the folder link in papers.js">' +
-      head +
-      '<span class="fcta">Link not added yet</span>' +
-      "</div>";
+
+    var iconWrap = span("ficon");
+    iconWrap.appendChild(icon([FOLDER_PATH], 1.8));
+    var body = span("fbody");
+    body.appendChild(span("fname", name));
+    body.appendChild(span("fsub", "All subjects & past papers"));
+
+    var cta = span("fcta", isReal ? "Open folder " : "Link not added yet");
+    if (isReal) cta.appendChild(icon(ARROW_PATHS, 2.4));
+
+    /* Same sibling structure as before: ficon, fbody, fcta inside .folder. */
+    el.appendChild(iconWrap);
+    el.appendChild(body);
+    el.appendChild(cta);
+    return el;
   }
 
-  grid.innerHTML = FOLDERS.map(tile).join("");
+  /* Validate every configured entry first; nothing is rendered from raw values. */
+  var validated = FOLDERS.map(function (folder) {
+    return { name: folder && folder.name, url: Security.trustedFolderUrl(folder && folder.url) };
+  });
 
-  var real = FOLDERS.filter(function (f) {
-    var u = String(f.url || "").trim();
-    return u && u.indexOf(PLACEHOLDER) === -1 && /^https?:\/\//.test(u);
-  }).length;
-  nPrograms.textContent = String(real || FOLDERS.length);
+  validated.forEach(function (folder, i) {
+    grid.appendChild(buildTile({ name: folder.name, url: folder.url }, i));
+  });
+
+  var realCount = validated.filter(function (folder) { return !!folder.url; }).length;
+  nPrograms.textContent = String(realCount || FOLDERS.length);
 })();
