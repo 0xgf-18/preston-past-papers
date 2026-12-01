@@ -164,6 +164,17 @@ h1, h2, h3 { font-family: "Sora", "Inter", sans-serif; }
 .folder.tint-5 { --tint: #8ea8ff; }
 .folder.tint-6 { --tint: #5fd39a; }
 
+/* Plain, crawlable program list (works without JavaScript). */
+.folder-fallback {
+  list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px;
+  padding: 0 0 20px; margin: 0;
+}
+.folder-fallback a {
+  color: var(--mut); font-size: .82rem; text-decoration: none;
+  border-bottom: 1px solid var(--line2); padding-bottom: 2px;
+}
+.folder-fallback a:hover { color: var(--gold); border-color: var(--gold); }
+
 .folder {
   position: relative; display: flex; align-items: center; gap: 14px;
   background: linear-gradient(180deg, var(--card), rgba(13, 21, 38, .55));
