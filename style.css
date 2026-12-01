@@ -156,6 +156,14 @@ h1, h2, h3 { font-family: "Sora", "Inter", sans-serif; }
   padding: 14px 0 40px;
 }
 
+/* Tile accents as classes — no inline styles, so a strict CSP stays effective. */
+.folder.tint-1 { --tint: #f6b40e; }
+.folder.tint-2 { --tint: #7dd3fc; }
+.folder.tint-3 { --tint: #ff8fb0; }
+.folder.tint-4 { --tint: #b49cff; }
+.folder.tint-5 { --tint: #8ea8ff; }
+.folder.tint-6 { --tint: #5fd39a; }
+
 .folder {
   position: relative; display: flex; align-items: center; gap: 14px;
   background: linear-gradient(180deg, var(--card), rgba(13, 21, 38, .55));
