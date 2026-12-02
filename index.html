@@ -10,8 +10,8 @@
   <meta name="description" content="Free Preston University past papers for BBA, BBA (IT), BBA (E), BBA (IT) Evening, BSCS and BSCS (E) — every subject, every year. Pick your program, browse the Drive folder, view or download PDFs instantly. No signup.">
   <meta name="keywords" content="preston university past papers, preston university past papers pdf, preston university bba past papers, preston university bscs past papers, preston university previous papers, preston university midterm papers, final term papers preston, pu past papers">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#070b16">
-  <meta name="author" content="Preston University Past Papers">
+  <meta name="theme-color" content="#F7F5F0">
+  <meta name="author" content="Fahad (0xgf-18)">
   <link rel="canonical" href="https://0xgf-18.github.io/preston-past-papers/">
 
   <meta property="og:type" content="website">
@@ -29,9 +29,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=14">
 
   <script type="application/ld+json">
   {
@@ -72,92 +72,123 @@
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="wrap bar">
-      <a class="brand" href="#top">
-        <img src="logo.svg" alt="Preston University Past Papers logo" width="38" height="38">
-        <span class="brand-name">Preston University<br>Past Papers</span>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Preston Archive home">
+        <img src="logo.svg" alt="" width="36" height="36">
+        <span class="brand-text"><strong>PRESTON ARCHIVE</strong><small>Student resource · by Fahad</small></span>
       </a>
-      <a class="pill" href="#papers">100% free · no signup</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#dev">About</a>
+      </nav>
+      <a class="access-pill" href="#papers">Free Access</a>
     </div>
   </header>
 
-  <div class="flash" aria-hidden="true"></div>
-
   <section class="hero" id="top">
-    <div class="blob b1" aria-hidden="true"></div>
-    <div class="blob b2" aria-hidden="true"></div>
-    <div class="particles" aria-hidden="true">
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="geo geo-band" aria-hidden="true"></div>
+    <div class="geo geo-panel" aria-hidden="true"></div>
+    <div class="geo geo-ring" aria-hidden="true"></div>
+    <div class="geo geo-square" aria-hidden="true"></div>
+    <span class="marker marker-a" aria-hidden="true"></span>
+    <span class="marker marker-b" aria-hidden="true"></span>
+    <div class="hero-particles" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
     </div>
+
     <div class="wrap hero-inner">
-      <span class="eyebrow">📚 Updated every semester · Fahad, for students</span>
-      <h1>Preston University <span class="grad">Past Papers</span></h1>
-      <p class="lede">
-        Pick your program below — it opens that folder on Google Drive, where every
-        subject and every year's papers are waiting. View online or download the PDF.
-        No signup, no cost, open to every student.
-      </p>
-      <div class="hero-stats">
-        <span class="stat"><strong id="n-programs">6</strong> programs</span>
-        <span class="stat">every subject</span>
-        <span class="stat">every year</span>
-        <span class="stat free">always free</span>
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>BUILT BY FAHAD · PRESTON UNIVERSITY STUDENT RESOURCE</p>
+        <h1>Prepare better.<br>Study <span class="accent">smarter.</span></h1>
+        <p class="hero-desc">Explore a student-maintained collection of previous examination papers, organized by academic program.</p>
+        <p class="hero-meta">Free Access <span aria-hidden="true">·</span> No Registration Required</p>
+        <p class="hero-credit"><span aria-hidden="true"></span>Curated &amp; built by Fahad <small>(0xgf-18)</small></p>
+        <div class="hero-stats" aria-label="Archive at a glance">
+          <span><strong>06</strong> programs</span>
+          <span>Every subject</span>
+          <span>Every year</span>
+          <span>Free forever</span>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="hero-composition">
+          <span class="comp-panel"></span>
+          <span class="comp-ring"></span>
+          <span class="comp-bar"></span>
+          <span class="comp-sheet sheet-a"><i></i><i></i><i></i></span>
+          <span class="comp-sheet sheet-b"><i></i><i></i></span>
+          <span class="comp-square"></span>
+          <span class="comp-dot"></span>
+        </div>
       </div>
     </div>
   </section>
 
-  <main class="wrap" id="papers">
-    <div class="pick-head">
-      <h2>Pick your program 👇</h2>
-      <p>The folder opens on Google Drive in a new tab — all subjects and papers are inside.</p>
+  <main class="programs wrap" id="papers">
+    <div class="section-head reveal">
+      <p class="section-label">BROWSE PROGRAMS · BY FAHAD</p>
+      <h2>Find your program.</h2>
+      <p>Choose your academic program to explore available papers. Curated and maintained by Fahad.</p>
     </div>
-    <ul class="folder-fallback" aria-label="All programs with past papers">
-      <li><a href="https://drive.google.com/drive/folders/1B3YYbk_-oHSKpo4ld_yKcZ8wSk4ZvgLt">BBA (IT) Eve past papers</a></li>
-      <li><a href="https://drive.google.com/drive/folders/1m7uXBxGdq3jZyFt_dZhhCY3vqDuGIOBg">BBA (IT) past papers</a></li>
-      <li><a href="https://drive.google.com/drive/folders/1CxDhR98LooMeu4yTZbignFlm6mQrqxqv">BBA (E) past papers</a></li>
-      <li><a href="https://drive.google.com/drive/folders/1Ru-PtX-nmT-6DYw41C6uPQKJa3ROR9_F">BBA past papers</a></li>
-      <li><a href="https://drive.google.com/drive/folders/1LgWKpXQMlCbDu6ndJR8MLtjjykb-x8-O">BSCS past papers</a></li>
-      <li><a href="https://drive.google.com/drive/folders/1U6ycI3yzrd71smep1PSHZu7i7syn_OjI">BSCS (E) past papers</a></li>
-    </ul>
-    <section id="grid" class="folder-grid" aria-label="Program folders"></section>
+    <div class="programs-body reveal">
+      <div class="program-meta"><span>06 PROGRAMS</span><span>ALL PAPERS ON GOOGLE DRIVE</span><span>NO SIGNUP REQUIRED</span></div>
+      <ul class="folder-fallback" aria-label="All programs with past papers">
+        <li><a href="https://drive.google.com/drive/folders/1B3YYbk_-oHSKpo4ld_yKcZ8wSk4ZvgLt">BBA (IT) Eve past papers</a></li>
+        <li><a href="https://drive.google.com/drive/folders/1m7uXBxGdq3jZyFt_dZhhCY3vqDuGIOBg">BBA (IT) past papers</a></li>
+        <li><a href="https://drive.google.com/drive/folders/1CxDhR98LooMeu4yTZbignFlm6mQrqxqv">BBA (E) past papers</a></li>
+        <li><a href="https://drive.google.com/drive/folders/1Ru-PtX-nmT-6DYw41C6uPQKJa3ROR9_F">BBA past papers</a></li>
+        <li><a href="https://drive.google.com/drive/folders/1LgWKpXQMlCbDu6ndJR8MLtjjykb-x8-O">BSCS past papers</a></li>
+        <li><a href="https://drive.google.com/drive/folders/1U6ycI3yzrd71smep1PSHZu7i7syn_OjI">BSCS (E) past papers</a></li>
+      </ul>
+      <section id="grid" class="folder-grid" aria-label="Program folders"></section>
+    </div>
   </main>
 
-  <section class="about-dev" id="dev">
-    <div class="wrap">
-      <div class="dev-card">
-        <img class="dev-avatar"
-             src="https://avatars.githubusercontent.com/u/333729240?v=4"
-             alt="Fahad (0xgf-18) — developer" width="74" height="74" loading="lazy"
-             referrerpolicy="no-referrer">
-        <div class="dev-body">
-          <div class="dev-name">Fahad <span class="dev-handle">@0xgf-18</span></div>
-          <p class="dev-bio">“Reverse engineer — native binaries, .NET assemblies and Android APK. C++ / Python / .NET. Unpacking, code recovery, patching and RE tooling.”</p>
-          <p class="dev-note">I built Preston University Past Papers as a free, unofficial archive for every Preston student. Papers stay free forever — that’s the whole point.</p>
-          <div class="dev-chips">
-            <span class="stat">📦 6 public repos</span>
-            <span class="stat">👥 7 followers</span>
-            <span class="stat">🗓 on GitHub since 2026</span>
-          </div>
+  <section class="dev" id="dev">
+    <div class="dev-flash" aria-hidden="true"></div>
+    <div class="dev-particles" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="wrap dev-inner reveal">
+      <div class="dev-copy">
+        <p class="section-label light">THE PERSON BEHIND IT</p>
+        <h2>Built for students,<br>by a student.</h2>
+        <p class="dev-desc">This independent archive makes it easier for students to find previous examination papers and prepare for their assessments.</p>
+        <div class="dev-person">
+          <img class="dev-avatar-img" src="https://avatars.githubusercontent.com/u/333729240?v=4" alt="Fahad (0xgf-18)" width="56" height="56" loading="lazy" referrerpolicy="no-referrer">
+          <div class="dev-person-text"><strong>Fahad</strong><span>@0xgf-18</span></div>
         </div>
-        <a class="dev-btn" href="https://github.com/0xgf-18" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+        <a class="dev-link" href="https://github.com/0xgf-18" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="dev-side">
+        <p class="dev-quote">“Reverse engineer — native binaries, .NET assemblies and Android APK. C++ / Python / .NET. Unpacking, code recovery, patching and RE tooling.”</p>
+        <p class="dev-note">I built Preston University Past Papers as a free, unofficial archive for every Preston student. Papers stay free forever — that’s the whole point.</p>
+        <ul class="dev-chips">
+          <li>📦 6 public repos</li>
+          <li>👥 7 followers</li>
+          <li>🗓 on GitHub since 2026</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <footer>
-    <div class="wrap">
-      <p><strong>Preston University Past Papers</strong> is an unofficial, student-made archive
-        and is not affiliated with or endorsed by Preston University.
-        Papers are shared for personal study use.</p>
-      <p class="kw">BBA · BBA (IT) · BBA (E) · BBA (IT) Eve · BSCS · BSCS (E) past papers — free PDF downloads for every subject.</p>
-      <p class="small">All paper files are hosted on Google Drive by the site owner and open in your browser —
-        no account needed to read them.</p>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><strong>PRESTON ARCHIVE</strong><span>Student resource · by Fahad</span></div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#dev">About</a>
+      </nav>
+      <div class="footer-meta">
+        <p>Preston University Past Papers is an unofficial, student-made archive and is not affiliated with or endorsed by Preston University. Papers are shared for personal study use.</p>
+        <p>© 2026 Fahad (0xgf-18) · Preston Archive</p>
+      </div>
     </div>
   </footer>
 
-  <script src="papers.js?v=2"></script>
+  <script src="papers.js?v=3"></script>
   <script src="security-utils.js?v=1"></script>
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
