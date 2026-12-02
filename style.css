@@ -326,7 +326,7 @@ a { color: inherit; }
   .hero-inner { grid-template-columns: 1fr; gap: 40px; padding: 62px 0 70px; }
   .geo-band { height: 80px; width: 82vw; top: -78px; transform: rotate(-20deg); }
   .geo-panel { display: none; }
-  .hero-visual { max-width: 420px; margin: 0 auto; }
+  .hero-visual { width: 100%; max-width: 420px; margin: 0 auto; }
   .programs { grid-template-columns: 1fr; gap: 30px; padding: 72px 0 80px; }
   .section-head p:last-child { max-width: 520px; }
   .dev-inner { grid-template-columns: 1fr; gap: 44px; padding: 72px 0; }
