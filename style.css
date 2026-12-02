@@ -243,9 +243,14 @@ a { color: inherit; }
 .folder.is-empty .fcta { border-style: dashed; color: var(--muted); }
 
 /* ---------- Developer ---------- */
+.section-blend {
+  height: 180px; margin-top: -2px; margin-bottom: -2px;
+  background: linear-gradient(180deg, var(--bg) 0%, #D9DDE5 30%, #8C95A6 56%, #333A48 80%, var(--dark) 100%);
+  pointer-events: none;
+}
 .dev {
   position: relative; overflow: hidden; color: var(--white);
-  background: linear-gradient(180deg, var(--bg) 0px, var(--dark) 120px);
+  background: var(--dark);
 }
 .dev-inner {
   position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr;
