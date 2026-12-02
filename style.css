@@ -243,7 +243,10 @@ a { color: inherit; }
 .folder.is-empty .fcta { border-style: dashed; color: var(--muted); }
 
 /* ---------- Developer ---------- */
-.dev { position: relative; overflow: hidden; background: var(--dark); color: var(--white); }
+.dev {
+  position: relative; overflow: hidden; color: var(--white);
+  background: linear-gradient(180deg, var(--bg) 0px, var(--dark) 120px);
+}
 .dev-inner {
   position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr;
   gap: 72px; padding: 76px 0; align-items: center;
@@ -253,10 +256,7 @@ a { color: inherit; }
   background: linear-gradient(90deg, transparent, rgba(126,166,255,.34) 42%, rgba(255,255,255,.16) 52%, transparent);
   transform: rotate(24deg); pointer-events: none; animation: dev-sweep 6s linear infinite;
 }
-.dev-flash::after {
-  content: ""; position: absolute; left: 51%; top: 0; bottom: 0; width: 2px;
-  background: rgba(198,220,255,.65);
-}
+
 @keyframes dev-sweep {
   from { left: -40%; }
   to   { left: 140%; }
